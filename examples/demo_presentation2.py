@@ -117,7 +117,7 @@ def main() -> int:
     if lines:
         print(f"   PartialBatchWarning: {lines[0]}")
     print(f"   {len(made)} valid graphs returned; the failed attempts are")
-    print("   skipped, and the warning names the check that rejected the most")
+    print("   skipped, and the warning says what failed most often and why")
 
     # --- 5. save, reload, prove identical ------------------------------------
     rule("5. save, reload and verify")

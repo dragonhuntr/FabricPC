@@ -179,7 +179,7 @@ Hand edits are welcome but caught: a changed graph no longer matches its stored 
 
 * A whole settings problem is rejected before generation starts, and the error names the setting and says what to do:
   `num_edges: minimum 50 exceeds the 10 edges possible with num_nodes max 3, in_degree max 3 and no cycles`
-* A partial batch warns instead of dying: `made 7 of 20, most common failure: shape`. `shape`/`slot`/`train` are the names of the fuzzer's checks; the manifest still holds the seven good graphs.
+* A partial batch warns instead of dying, and says what failed most often: `made 7 of 20 graphs, most common failure: shape: Linear.in adds its inputs directly, so source shape (784,) must equal (64,)`. `shape`/`slot`/`train` are the names of the fuzzer's checks; the manifest still holds the seven good graphs.
 * Every per-graph rejection says where: `shape: [input->h0:in] Linear.in adds its inputs directly, so source shape (784,) must equal (64,)`.
 
 ### Running the upstream-sync tests

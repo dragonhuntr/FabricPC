@@ -253,9 +253,10 @@ def test_sr_nf_us_02_partial_batch_warning_reports_the_common_failure():
     messages = [str(w.message) for w in caught if w.category is PartialBatchWarning]
     assert messages, "no PartialBatchWarning was raised"
     message = messages[0]
-    assert "made 0 of 1" in message
-    assert "most common failure: " in message
-    assert "slot" in message
+    assert (
+        message
+        == "made 0 of 1 graphs, most common failure: slot: slot 'in' takes one edge, got 2"
+    )
 
 
 # -------------------------------------------------------------------------- SpecError

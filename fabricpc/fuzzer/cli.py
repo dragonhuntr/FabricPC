@@ -138,7 +138,7 @@ def _cmd_generate(args: argparse.Namespace) -> int:
                 f"cyclic={str(spec.is_cyclic):<5} {spec.fingerprint()[:12]}"
             )
     print(
-        f"made {len(specs)} of {config.num_graphs}, most common failure: "
+        f"made {len(specs)} of {config.num_graphs} graphs, most common failure: "
         f"{report.most_common_failure or 'none'}; saved to {args.out} "
         f"(seed={config.seed}, attempts={sum(report.attempts)}, "
         f"rejected={len(report.rejected)}, duplicates={report.duplicates_skipped})"

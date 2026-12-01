@@ -235,8 +235,8 @@ def test_sr_f_07_6_most_common_failing_check():
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", PartialBatchWarning)
         generate(impossible_config(), report=report)
-    assert report.most_common_failure == "slot"
-    assert report.failure_counts["slot"] == 2 * 4
+    assert report.most_common_failure == "slot: slot 'in' takes one edge, got 2"
+    assert report.failure_counts["slot: slot 'in' takes one edge, got 2"] == 2 * 4
 
 
 def test_sr_f_07_5_cli_prints_made_line(tmp_path, capsys):
@@ -265,4 +265,7 @@ def test_sr_f_07_5_cli_prints_made_line(tmp_path, capsys):
         )
     out = capsys.readouterr().out
     assert code == 1
-    assert "made 0 of 1, most common failure: slot" in out
+    assert (
+        "made 0 of 1 graphs, most common failure: slot: slot 'in' takes one edge, got 2"
+        in out
+    )

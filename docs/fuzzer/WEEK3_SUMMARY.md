@@ -104,7 +104,7 @@ number below is from the merged tree.
 | Reproducibility | same seed → identical fingerprints, rerun and cross-process | `examples/demo_presentation2.py` step 2; `fabricpc-fuzz check --regenerate runs/demo` |
 | Validity by construction | every graph builds in FabricPC and survives a training step | `fabricpc-fuzz check --train-step runs/demo`; `tests/test_fuzzer_upstream_sync.py` |
 | One task map per batch | clamped input/output identical across graphs | demo bonus section; `test_sr_f_05_2_clamped_nodes_identical_across_batch` |
-| Honest partial batches | made-line + most-common failure name | demo step 4; `test_sr_f_07_5_cli_prints_made_line` |
+| Honest partial batches | `made X of N graphs` + the most common failure's check and message | demo step 4; `test_sr_f_07_5_cli_prints_made_line` |
 | Actionable errors | culprit named + what to change | demo step 3; `tests/test_fuzzer_error_messages.py` |
 | Non-functional gates | mypy / coverage / deps / purity / runtime | STATUS.md SR-NF table; `fuzzer-nf.yml` step log lines |
 | Performance at scale | 100 graphs: 55.8 s, 672 MB | `pytest -m slow tests/test_fuzzer_perf.py` |

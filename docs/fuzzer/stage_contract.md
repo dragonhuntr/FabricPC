@@ -21,7 +21,8 @@ GeneratorConfig ─topology─▶ Skeleton ─assign─▶ GraphSpec ─validate
 failed attempts with fresh randomness up to `config.max_attempts` times (1000 by
 default), skips duplicates, and stamps provenance metadata. A graph that
 exhausts the limit is skipped: the valid graphs are returned with a
-`PartialBatchWarning`, and the report names the most common failing check. The
+`PartialBatchWarning`, and the report quotes the most common failure's message
+and the check that raised it. The
 default stages are `random_dag_topology`, `typed_assign` and `validate_spec`;
 `chain_topology`, `linear_assign` and `check_builds` remain as stand-ins and as
 the shape of a sequential baseline.

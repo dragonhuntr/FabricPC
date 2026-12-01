@@ -232,11 +232,12 @@ class GenerationReport:
         duplicates_skipped: Fingerprints rejected as duplicates.
         rejected: Every validation issue from every failed attempt.
         failed: Indices of graphs that exhausted ``max_attempts``.
-        failed_checks: One check name per failed attempt (the first issue).
+        failed_checks: One ``check: message`` per failed attempt (the first
+            issue), so a report says what failed, not only which check.
         warnings: Human-readable notes, including the final partial-batch line.
         requested: How many graphs the run asked for.
         created: How many valid graphs it returned.
-        failure_counts: Number of rejections per check name.
+        failure_counts: Number of rejections per ``check: message``.
     """
 
     attempts: List[int] = field(default_factory=list)
@@ -251,7 +252,7 @@ class GenerationReport:
 
     @property
     def most_common_failure(self) -> Optional[str]:
-        """Check name that rejected the most attempts, or ``None``.
+        """``check: message`` that rejected the most attempts, or ``None``.
 
         Ties are broken alphabetically so the CLI line is deterministic.
         """
@@ -306,7 +307,7 @@ def generate_one(
             last_issues = (issue,)
             if report is not None:
                 report.rejected.append(issue)
-                report.failed_checks.append(issue.check)
+                report.failed_checks.append(f"{issue.check}: {issue.message}")
             break
         spec = assign(skeleton, config, rng)
         result = validate(spec)
@@ -314,7 +315,8 @@ def generate_one(
             last_issues = result.issues
             if report is not None:
                 report.rejected.extend(result.issues)
-                report.failed_checks.append(result.issues[0].check)
+                first = result.issues[0]
+                report.failed_checks.append(f"{first.check}: {first.message}")
             continue
         fp = spec.fingerprint()
         if fp in exclude:
@@ -382,7 +384,7 @@ def generate(
     report.tally()
     if len(specs) < config.num_graphs:
         line = (
-            f"made {len(specs)} of {config.num_graphs}, most common failure: "
+            f"made {len(specs)} of {config.num_graphs} graphs, most common failure: "
             f"{report.most_common_failure or 'none'}"
         )
         report.warnings.append(line)
